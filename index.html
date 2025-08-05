@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pankaj Coaching Center</title>
+  <link rel="manifest" href="manifest.json">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+</head>
+<body>
+  <h1>Pankaj Coaching Center</h1>
+
+  <div>
+    <input id="email" placeholder="Email" type="email">
+    <input id="password" placeholder="Password" type="password">
+    <button onclick="login()">Login</button>
+    <button onclick="signup()">Signup</button>
+    <button onclick="logout()">Logout</button>
+  </div>
+
+  <div id="note-form" style="display:none;">
+    <h2>Add Note</h2>
+    <input id="note-title" placeholder="Title"><br>
+    <input id="note-subject" placeholder="Subject"><br>
+    <textarea id="note-content" placeholder="Note Content"></textarea><br>
+    <button onclick="addNote()">Add Note</button>
+  </div>
+
+  <div id="video-form" style="display:none;">
+    <h2>Add Video</h2>
+    <input id="video-title" placeholder="Title"><br>
+    <input id="video-subject" placeholder="Subject"><br>
+    <input id="video-url" placeholder="Video URL"><br>
+    <input id="video-duration" placeholder="Duration"><br>
+    <button onclick="addVideo()">Add Video</button>
+  </div>
+
+  <h2>Notes</h2>
+  <div id="notes"></div>
+
+  <h2>Videos</h2>
+  <div id="videos"></div>
+
+  <script src="script.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('service-worker.js');
+    }
+  </script>
+</body>
+</html>
